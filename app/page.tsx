@@ -4,33 +4,45 @@ import Objectives from "@/components/Objectives";
 import Axes from "@/components/Axes";
 import Outcomes from "@/components/Outcomes";
 import Cta from "@/components/Cta";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Arab-African Summit 2025 | Non-Profit Financing Conference Rabat",
+  description: "Join the Arab-African Summit on Non-Profit Financing in Rabat, Morocco on November 20, 2025. Explore innovative funding models, Islamic finance, and sustainable financing solutions.",
+  openGraph: {
+    title: "Arab-African Summit 2025 | Non-Profit Financing Conference",
+    description: "Join us in Rabat on November 20, 2025 for groundbreaking discussions on sustainable financing for non-profits.",
+    type: "website",
+    images: ["/hero.jpg"],
+  },
+};
 
 export default function Home() {
   return (
-    <div className="px-2 lg:px-4">
-      <section>
+    <main className="px-2 lg:px-4">
+      <section aria-label="Hero section" id="home">
         <Hero />
       </section>
 
-      <section>
+      <section aria-label="Summit description" id="about">
         <Description />
       </section>
 
-      <section>
+      <section aria-label="Summit objectives" id="objectives">
         <Objectives />
       </section>
 
-      <section>
+      <section aria-label="Thematic axes" id="themes">
         <Axes />
       </section>
 
-      <section>
+      <section aria-label="Expected outcomes" id="outcomes" className="lg:mt-20">
         <Outcomes />
       </section>
 
-      <section>
+      <section aria-label="Register for summit" id="register">
         <Cta />
       </section>
-    </div>
+    </main>
   );
 }

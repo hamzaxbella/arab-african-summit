@@ -1,10 +1,23 @@
-import { useEffect, useRef, useMemo } from 'react';
+import React, { useEffect, useRef, useMemo, ReactNode, RefObject } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ScrollReveal = ({
+interface ScrollRevealProps {
+  children: ReactNode;
+  scrollContainerRef?: RefObject<HTMLElement>;
+  enableBlur?: boolean;
+  baseOpacity?: number;
+  baseRotation?: number;
+  blurStrength?: number;
+  containerClassName?: string;
+  textClassName?: string;
+  rotationEnd?: string;
+  wordAnimationEnd?: string;
+}
+
+const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   scrollContainerRef,
   enableBlur = true,
@@ -16,7 +29,7 @@ const ScrollReveal = ({
   rotationEnd = 'bottom bottom',
   wordAnimationEnd = 'bottom bottom'
 }) => {
-  const containerRef = useRef(null);
+  const containerRef = useRef<HTMLHeadingElement>(null);
 
   const splitText = useMemo(() => {
     const text = typeof children === 'string' ? children : '';
@@ -52,7 +65,7 @@ const ScrollReveal = ({
       }
     );
 
-    const wordElements = el.querySelectorAll('.word');
+    const wordElements = el.querySelectorAll<HTMLElement>('.word');
 
     gsap.fromTo(
       wordElements,
@@ -96,8 +109,8 @@ const ScrollReveal = ({
   }, [scrollContainerRef, enableBlur, baseRotation, baseOpacity, rotationEnd, wordAnimationEnd, blurStrength]);
 
   return (
-    <h2 ref={containerRef} className={`my-5 max-w-[70%]  ${containerClassName}`}>
-      <p className={`leading-[1.5] ${textClassName}`}>{splitText}</p>
+    <h2 ref={containerRef} className={`my-5 ${containerClassName}`}>
+      <p className={` leading-[1.5]  ${textClassName}`}>{splitText}</p>
     </h2>
   );
 };
